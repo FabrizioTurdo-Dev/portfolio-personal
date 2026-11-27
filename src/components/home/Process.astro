@@ -9,17 +9,16 @@ const { locale } = Astro.props;
 const t = getContent(locale);
 ---
 
-<section class="section" id="proceso" aria-labelledby="proceso-title">
+<section class="section process" id="proceso" aria-labelledby="proceso-title">
   <div class="container">
     <div class="section-head">
-      <p class="eyebrow">04 · {t.nav.process}</p>
-      <h2 id="proceso-title">{t.process.title}</h2>
-      <p class="lede">{t.process.intro}</p>
+      <h2 id="proceso-title" class="reveal">{t.process.title}</h2>
+      <p class="lede reveal">{t.process.intro}</p>
     </div>
     <ol class="steps">
       {t.process.steps.map((s, i) => (
-        <li class="step reveal" style={`--i:${i}`}>
-          <span class="step-num" aria-hidden="true">0{i + 1}</span>
+        <li class="step reveal">
+          <span class="step-num" aria-hidden="true">{i + 1}</span>
           <div>
             <h3>{s.title}</h3>
             <p>{s.text}</p>
@@ -42,44 +41,60 @@ const t = getContent(locale);
 </section>
 
 <style>
+  /* Banda apenas más oscura, del mismo papel: marca un cambio de tema sin cortar la página */
+  .process {
+    background: var(--bg-2);
+  }
   .steps {
     list-style: none;
     display: grid;
-    gap: 1.25rem;
+    gap: 1.5rem;
   }
   .step {
     display: grid;
-    grid-template-columns: 3rem 1fr;
+    grid-template-columns: 2.5rem 1fr;
     gap: 0.5rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--line-strong);
-    transition-delay: calc(var(--i) * 80ms);
+    padding-top: 1.1rem;
+    position: relative;
+  }
+  /* La línea de cada etapa se dibuja de izquierda a derecha, en orden:
+     cuenta que el proceso avanza paso a paso. */
+  .step::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent) 0 2.5rem, var(--line-strong) 2.5rem);
+    transform-origin: left;
+  }
+  :global(.js) .step:global(.is-visible)::before {
+    animation: draw-x 900ms var(--ease-in-out) backwards;
+    animation-delay: calc(var(--d, 0) * 80ms + 120ms);
   }
   .step-num {
-    font-family: var(--mono);
-    font-size: 0.8rem;
-    color: var(--accent);
-    padding-top: 0.35rem;
+    font-family: var(--display);
+    font-size: 1.6rem;
+    font-weight: 650;
+    line-height: 1.1;
+    color: var(--accent-ink);
   }
   .step h3 {
-    margin-bottom: 0.4rem;
+    margin-bottom: 0.45rem;
   }
   .step p {
     color: var(--ink-2);
-    font-size: 0.95rem;
+    font-size: 0.98rem;
+    text-wrap: pretty;
   }
   .abroad {
-    margin-top: 2.5rem;
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
     padding: clamp(1.25rem, 2.5vw, 2rem);
     border-radius: var(--radius);
-    border: 1px solid rgb(111 211 193 / 0.25);
-    background: linear-gradient(135deg, rgb(111 211 193 / 0.08), transparent 60%), var(--surface);
+    background: var(--surface);
+    border: 1px solid var(--line);
   }
   .abroad h3 {
     margin-bottom: 1.1rem;
-    color: var(--teal);
-    font-style: italic;
-    font-weight: 400;
   }
   .abroad-dl {
     margin: 0;
@@ -87,22 +102,19 @@ const t = getContent(locale);
     gap: 1rem;
   }
   .abroad-dl dt {
-    font-family: var(--mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
+    font-weight: 650;
     margin-bottom: 0.2rem;
   }
   .abroad-dl dd {
     margin: 0;
     color: var(--ink-2);
-    font-size: 0.95rem;
+    font-size: 0.97rem;
+    text-wrap: pretty;
   }
   @media (min-width: 760px) {
     .steps {
       grid-template-columns: repeat(4, 1fr);
-      gap: 1.5rem;
+      gap: 1.75rem;
     }
     .step {
       grid-template-columns: 1fr;

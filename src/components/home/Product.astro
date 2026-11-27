@@ -16,11 +16,10 @@ const cover = cs ? caseImage(cs.slug, cs.cover) : undefined;
 
 <section class="section product-section" id="producto" aria-labelledby="producto-title">
   <div class="container">
-    <div class="product card product-grid">
+    <div class="product card product-grid reveal">
       <div class="product-copy">
-        <p class="eyebrow">05 · {t.product.eyebrow}</p>
         <h2 id="producto-title">{t.product.title}</h2>
-        <p class="product-name"><em class="lit">{t.product.name}</em></p>
+        <p class="product-name"><span class="mark">{t.product.name}</span></p>
         <p class="product-tagline">{t.product.tagline}</p>
         {t.product.text.map((p) => <p class="product-text">{p}</p>)}
         <p class="product-why">
@@ -31,10 +30,10 @@ const cover = cs ? caseImage(cs.slug, cs.cover) : undefined;
           {cs && <a class="btn btn--ghost" href={casePath(locale, cs.slug)}>{t.product.secondary} <Icons name="arrow" /></a>}
         </div>
       </div>
-      <div class="product-visual reveal">
+      <div class="product-visual">
         {
           cover ? (
-            <Image src={cover} alt={cs?.oneLiner ?? 'De la Casa'} widths={[480, 800, 1100]} sizes="(min-width: 900px) 45vw, 100vw" loading="lazy" />
+            <Image class="reveal-media" src={cover} alt={cs?.oneLiner ?? 'De la Casa'} widths={[480, 800, 1100]} sizes="(min-width: 900px) 45vw, 100vw" loading="lazy" />
           ) : (
             <div class="product-placeholder" aria-hidden="true">De la Casa</div>
           )
@@ -46,23 +45,7 @@ const cover = cs ? caseImage(cs.slug, cs.cover) : undefined;
 
 <style>
   .product {
-    position: relative;
-    overflow: hidden;
     padding: clamp(1.5rem, 3.5vw, 3rem);
-    background: linear-gradient(160deg, rgb(232 179 90 / 0.1), transparent 55%), var(--surface);
-    border-color: rgb(232 179 90 / 0.25);
-  }
-  .product::after {
-    content: '';
-    position: absolute;
-    width: 380px;
-    height: 380px;
-    right: -120px;
-    top: -140px;
-    border-radius: 50%;
-    background: radial-gradient(circle, var(--glow), transparent 65%);
-    filter: blur(40px);
-    pointer-events: none;
   }
   .product-grid {
     display: grid;
@@ -71,44 +54,48 @@ const cover = cs ? caseImage(cs.slug, cs.cover) : undefined;
   }
   .product-name {
     font-family: var(--display);
-    font-size: clamp(1.9rem, 3.4vw, 2.6rem);
-    line-height: 1;
+    font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
     margin-top: 1.25rem;
-    margin-bottom: 0.4rem;
+    margin-bottom: 0.5rem;
   }
   .product-tagline {
     color: var(--ink);
-    font-size: 1.08rem;
+    font-size: 1.1rem;
+    font-weight: 550;
     margin-bottom: 1rem;
   }
   .product-text {
     color: var(--ink-2);
-    font-size: 0.97rem;
     text-wrap: pretty;
   }
   .product-why {
-    margin-top: 1rem;
+    margin-top: 1.25rem;
     padding: 0.9rem 1.1rem;
-    border-left: 2px solid var(--accent);
-    background: rgb(255 255 255 / 0.03);
+    border-left: 3px solid var(--accent);
+    background: var(--surface-2);
     border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
     color: var(--ink-2);
-    font-size: 0.95rem;
+    font-size: 0.98rem;
+  }
+  .product-why strong {
+    color: var(--ink);
   }
   .product-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.6rem;
-    margin-top: 1.5rem;
+    gap: 0.7rem;
+    margin-top: 1.75rem;
   }
   .product-visual {
-    position: relative;
-    border-radius: 12px;
+    border-radius: var(--radius-img);
     overflow: hidden;
-    border: 1px solid var(--line-strong);
-    background: var(--bg-2);
+    border: 1px solid var(--line);
+    background: var(--surface-2);
     aspect-ratio: 4 / 3;
-    box-shadow: 0 0 50px -18px var(--glow);
+    box-shadow: var(--shadow-lg);
   }
   .product-visual :global(img) {
     width: 100%;
@@ -121,13 +108,12 @@ const cover = cs ? caseImage(cs.slug, cs.cover) : undefined;
     display: grid;
     place-items: center;
     font-family: var(--display);
-    font-style: italic;
     color: var(--muted);
   }
   @media (min-width: 900px) {
     .product-grid {
       grid-template-columns: 1.1fr 1fr;
-      gap: 3rem;
+      gap: 3.5rem;
     }
   }
   @media (max-width: 759px) {

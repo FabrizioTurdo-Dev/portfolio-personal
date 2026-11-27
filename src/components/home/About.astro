@@ -12,39 +12,64 @@ const [first, ...rest] = t.about.paragraphs;
 
 <section class="section about" id="sobre-mi" aria-labelledby="sobre-title">
   <div class="container about-grid">
-    <div class="about-head">
-      <p class="eyebrow">01 · {t.nav.about}</p>
-      <h2 id="sobre-title">{t.about.title}</h2>
-    </div>
+    <h2 id="sobre-title" class="reveal">{t.about.title}</h2>
     <div class="about-text">
-      <p class="about-first">{first}</p>
-      {rest.map((p) => <p>{p}</p>)}
+      <p class="about-first reveal">{first}</p>
+      {rest.map((p) => <p class="reveal">{p}</p>)}
     </div>
+  </div>
+  <div class="container">
+    <ul class="facts">
+      {t.hero.proof.map((p) => <li class="reveal">{p}</li>)}
+    </ul>
   </div>
 </section>
 
 <style>
+  .about {
+    padding-top: clamp(2rem, 5vw, 4rem);
+  }
   .about-grid {
     display: grid;
-    gap: 1.25rem;
+    gap: 1.5rem;
     align-items: start;
   }
   .about-text {
     display: grid;
-    gap: 0.9rem;
-    max-width: 44rem;
+    gap: 1rem;
+    max-width: 40rem;
     color: var(--ink-2);
     text-wrap: pretty;
-    font-size: 0.98rem;
+  }
+  .about-text p {
+    margin: 0;
   }
   .about-first {
     color: var(--ink);
+    font-size: clamp(1.15rem, 1.7vw, 1.32rem);
+    line-height: 1.5;
+  }
+  /* Tres datos concretos, sin tarjetas: una línea arriba y el texto */
+  .facts {
+    list-style: none;
+    display: grid;
+    gap: 1rem;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+  .facts li {
+    padding-top: 1rem;
+    border-top: 2px solid var(--ink);
+    font-family: var(--display);
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
   }
   @media (min-width: 760px) {
-    .about-first {
-      font-family: var(--display);
-      font-size: 1.35rem;
-      line-height: 1.4;
+    .facts {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
     }
   }
   @media (min-width: 900px) {

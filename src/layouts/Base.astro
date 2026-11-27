@@ -33,6 +33,8 @@ const ogLocale = locale === 'es' ? 'es_AR' : 'en_US';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Con JS, lo que aparece al hacer scroll arranca oculto; sin JS se ve todo. -->
+    <script is:inline>document.documentElement.classList.add('js');</script>
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, follow" />}
@@ -47,13 +49,10 @@ const ogLocale = locale === 'es' ? 'es_AR' : 'en_US';
         </>
       )
     }
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Upright:wght@300;400;500;600;700&family=Doto:wght@100..900&display=swap" rel="stylesheet" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#0e1522" />
+    <meta name="theme-color" content="#faf9f6" />
     <meta name="author" content="Fabrizio Turdo" />
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="Fabrizio Turdo · Software & Web Studio" />
@@ -122,20 +121,27 @@ const ogLocale = locale === 'es' ? 'es_AR' : 'en_US';
       if (!location.hash) {
         window.addEventListener('load', () => window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior }));
       }
-      const targets = document.querySelectorAll('.reveal');
-      if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      // En iOS, :active (el "hundirse" de los botones) solo se activa si hay un listener táctil.
+      document.addEventListener('touchstart', () => {}, { passive: true });
+
+      // Aparición al hacer scroll. Los elementos que entran juntos en pantalla
+      // se escalonan (--d = 0, 1, 2…); los que entran solos, aparecen sin espera.
+      const targets = document.querySelectorAll<HTMLElement>('.reveal');
+      if (!('IntersectionObserver' in window)) {
         targets.forEach((el) => el.classList.add('is-visible'));
       } else {
         const io = new IntersectionObserver(
           (entries) => {
+            let i = 0;
             for (const e of entries) {
-              if (e.isIntersecting) {
-                e.target.classList.add('is-visible');
-                io.unobserve(e.target);
-              }
+              if (!e.isIntersecting) continue;
+              const el = e.target as HTMLElement;
+              el.style.setProperty('--d', String(Math.min(i++, 6)));
+              el.classList.add('is-visible');
+              io.unobserve(el);
             }
           },
-          { threshold: 0.05, rootMargin: '0px 0px -20px 0px' }
+          { threshold: 0, rootMargin: '0px 0px -8% 0px' }
         );
         targets.forEach((el) => io.observe(el));
       }

@@ -15,10 +15,9 @@ const calendarHref = CONTACT.calendarUrl || whatsappUrl(t.contact.calendar.fallb
 <section class="section contact-section" id="contacto" aria-labelledby="contacto-title">
   <div class="container contact-grid">
     <div class="contact-copy">
-      <p class="eyebrow">07 · {t.nav.contact}</p>
-      <h2 id="contacto-title">{t.contact.title}</h2>
-      <p class="lede">{t.contact.intro}</p>
-      <div class="contact-alt">
+      <h2 id="contacto-title" class="reveal">{t.contact.title}</h2>
+      <p class="lede reveal">{t.contact.intro}</p>
+      <div class="contact-alt reveal">
         <a class="btn btn--wa" href={whatsappUrl(t.contact.whatsapp.message)} target="_blank" rel="noopener">
           <Icons name="whatsapp" />
           {t.contact.whatsapp.label}
@@ -34,7 +33,7 @@ const calendarHref = CONTACT.calendarUrl || whatsappUrl(t.contact.calendar.fallb
       </div>
     </div>
 
-    <form class="contact-form card" id="contact-form" action={CONTACT.formEndpoint} method="POST" novalidate data-sent={t.contact.form.sent} data-error={t.contact.form.error} data-sending={t.contact.form.sending}>
+    <form class="contact-form card reveal" id="contact-form" action={CONTACT.formEndpoint} method="POST" novalidate data-sent={t.contact.form.sent} data-error={t.contact.form.error} data-sending={t.contact.form.sending}>
       <input type="hidden" name="_subject" value={`Consulta desde fabrizioturdo.com (${locale})`} />
       <input type="hidden" name="_template" value="table" />
       <input type="hidden" name="_captcha" value="false" />
@@ -61,27 +60,14 @@ const calendarHref = CONTACT.calendarUrl || whatsappUrl(t.contact.calendar.fallb
 </section>
 
 <style>
-  .contact-section {
-    overflow: hidden;
-  }
-  .contact-section::before {
-    content: '';
-    position: absolute;
-    left: 50%;
-    bottom: -30%;
-    width: 60vw;
-    height: 40vw;
-    max-width: 900px;
-    transform: translateX(-50%);
-    background: radial-gradient(ellipse, rgb(232 179 90 / 0.14), transparent 65%);
-    filter: blur(50px);
-    pointer-events: none;
-  }
   .contact-grid {
     display: grid;
     gap: 2rem;
     align-items: start;
     position: relative;
+  }
+  .contact-copy .lede {
+    margin-top: 1rem;
   }
   .contact-alt {
     display: flex;
@@ -106,10 +92,9 @@ const calendarHref = CONTACT.calendarUrl || whatsappUrl(t.contact.calendar.fallb
     gap: 0.35rem;
   }
   .field label {
-    font-family: var(--mono);
-    font-size: 0.74rem;
-    letter-spacing: 0.04em;
-    color: var(--muted);
+    font-size: 0.93rem;
+    font-weight: 600;
+    color: var(--ink);
   }
   .field input,
   .field textarea {
@@ -118,15 +103,20 @@ const calendarHref = CONTACT.calendarUrl || whatsappUrl(t.contact.calendar.fallb
     padding: 0.7rem 0.85rem;
     border: 1px solid var(--line-strong);
     border-radius: var(--radius-sm);
-    background: var(--bg-2);
+    background: var(--bg);
     color: var(--ink);
     width: 100%;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    transition:
+      border-color 200ms ease,
+      box-shadow 200ms ease;
+  }
+  .field textarea::placeholder {
+    color: var(--muted);
   }
   .field input:focus,
   .field textarea:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-soft);
+    border-color: var(--ink);
+    box-shadow: 0 0 0 4px var(--accent-soft);
     outline: none;
   }
   .field textarea {
@@ -140,12 +130,21 @@ const calendarHref = CONTACT.calendarUrl || whatsappUrl(t.contact.calendar.fallb
     font-size: 0.94rem;
     padding: 0.75rem 1rem;
     border-radius: var(--radius-sm);
-    background: var(--wa-soft);
-    color: #9ae6bd;
+    background: rgb(47 179 109 / 0.14);
+    color: #12663a;
+    transition:
+      opacity 260ms var(--ease-out),
+      transform 260ms var(--ease-out);
+  }
+  @starting-style {
+    .form-status {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
   }
   .form-status.is-error {
-    background: rgb(232 100 90 / 0.14);
-    color: #f3a59d;
+    background: rgb(200 60 45 / 0.1);
+    color: #a2281b;
   }
   @media (min-width: 900px) {
     .contact-grid {
@@ -166,7 +165,21 @@ const calendarHref = CONTACT.calendarUrl || whatsappUrl(t.contact.calendar.fallb
     const status = form.querySelector('.form-status') as HTMLElement;
     const button = form.querySelector('button[type=submit]') as HTMLButtonElement;
     const label = button.querySelector('[data-label]') as HTMLElement;
-    const original = label.textContent;
+    const original = label.textContent || '';
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    // Cambio de texto del botón con un leve desenfoque: se lee como un solo
+    // botón que cambia de estado, no como dos textos que se pisan.
+    const setLabel = (text: string) => {
+      label.textContent = text;
+      if (calm.matches || typeof label.animate !== 'function') return;
+      label.animate(
+        [
+          { opacity: 0.2, filter: 'blur(3px)' },
+          { opacity: 1, filter: 'blur(0)' },
+        ],
+        { duration: 240, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }
+      );
+    };
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!form.checkValidity()) {
@@ -176,7 +189,7 @@ const calendarHref = CONTACT.calendarUrl || whatsappUrl(t.contact.calendar.fallb
       status.textContent = '';
       status.classList.remove('is-error');
       button.disabled = true;
-      label.textContent = form.dataset.sending || '…';
+      setLabel(form.dataset.sending || '…');
       try {
         const res = await fetch(form.action, {
           method: 'POST',
@@ -192,7 +205,7 @@ const calendarHref = CONTACT.calendarUrl || whatsappUrl(t.contact.calendar.fallb
         status.classList.add('is-error');
       } finally {
         button.disabled = false;
-        label.textContent = original;
+        setLabel(original);
       }
     });
   }

@@ -27,23 +27,19 @@ const ctaHref = CONTACT.calendarUrl || whatsappUrl(t.contact.calendar.fallbackMe
   <div class="container header-inner">
     <a class="brand" href={home} aria-label="Fabrizio Turdo">
       <span class="brand-mark" aria-hidden="true">
-        <span class="brand-initials">FT</span>
         <Image class="brand-photo" src={photo} alt="" width={120} height={120} loading="eager" />
       </span>
-      <span class="brand-text">
-        <span class="brand-name">Fabrizio Turdo</span>
-        <span class="brand-sub">Software & Web Studio</span>
-      </span>
+      <span class="brand-name">Fabrizio Turdo</span>
     </a>
 
     <nav class="nav" id="nav" aria-label="Principal">
       <ul class="nav-list">
-        {links.map((l) => (
-          <li><a href={l.href}>{l.label}</a></li>
+        {links.map((l, i) => (
+          <li style={`--i:${i}`}><a href={l.href}>{l.label}</a></li>
         ))}
-        <li class="nav-contact"><a href={`${home}#contacto`}>{t.nav.contact}</a></li>
+        <li class="nav-contact" style={`--i:${links.length}`}><a href={`${home}#contacto`}>{t.nav.contact}</a></li>
       </ul>
-      <div class="nav-actions">
+      <div class="nav-actions" style={`--i:${links.length + 1}`}>
         <a class="lang" href={altPath} hreflang={other} lang={other} title={t.nav.langSwitch}>
           <span class:list={['lang-opt', { active: locale === 'es' }]}>ES</span>
           <span class="lang-sep" aria-hidden="true">/</span>
@@ -60,12 +56,13 @@ const ctaHref = CONTACT.calendarUrl || whatsappUrl(t.contact.calendar.fallbackMe
         <span class="lang-sep" aria-hidden="true">/</span>
         <span class:list={['lang-opt', { active: locale === 'en' }]}>EN</span>
       </a>
-      <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav" aria-label={t.nav.menu} data-open={t.nav.menu} data-close={t.nav.close}>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label={t.nav.menu} data-open={t.nav.menu} data-close={t.nav.close}>
         <span></span><span></span><span></span>
       </button>
     </div>
   </div>
 </header>
+<div class="nav-scrim" id="nav-scrim" aria-hidden="true"></div>
 
 <style>
   .site-header {
@@ -76,7 +73,7 @@ const ctaHref = CONTACT.calendarUrl || whatsappUrl(t.contact.calendar.fallbackMe
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid transparent;
-    transition: border-color 0.3s var(--ease);
+    transition: border-color 300ms ease, background-color 300ms ease;
   }
   .site-header.scrolled {
     border-bottom-color: var(--line);
@@ -86,65 +83,40 @@ const ctaHref = CONTACT.calendarUrl || whatsappUrl(t.contact.calendar.fallbackMe
     align-items: center;
     justify-content: space-between;
     gap: 1.5rem;
-    min-height: 68px;
+    min-height: var(--header-h);
   }
   .brand {
     display: inline-flex;
     align-items: center;
     gap: 0.65rem;
     text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
   }
+  /* Tu cara en lugar de un logo: la web es de una persona, no de una agencia */
   .brand-mark {
-    display: grid;
-    place-items: center;
-    width: 36px;
-    height: 36px;
-    border-radius: 9px;
-    background: var(--accent);
-    color: var(--on-accent);
-    font-family: var(--display);
-    font-weight: 600;
-    font-size: 1rem;
-    letter-spacing: -0.03em;
-    box-shadow: 0 0 18px -4px var(--glow);
+    display: block;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
     overflow: hidden;
+    background: var(--surface-2);
+    box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--accent);
+    transition: transform 160ms var(--ease-out);
+  }
+  .brand:active .brand-mark {
+    transform: scale(0.94);
   }
   .brand-photo {
-    display: none;
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
-  @media (max-width: 860px) {
-    .brand-mark {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 2px solid var(--accent);
-      background: var(--surface);
-    }
-    .brand-initials {
-      display: none;
-    }
-    .brand-photo {
-      display: block;
-    }
-  }
-  .brand-text {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.1;
-  }
   .brand-name {
     font-family: var(--display);
-    font-size: 1.1rem;
-  }
-  .brand-sub {
-    font-family: var(--mono);
-    font-size: 0.64rem;
-    color: var(--muted);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-weight: 650;
+    font-size: 1.12rem;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
   }
   .nav {
     display: flex;
@@ -153,34 +125,48 @@ const ctaHref = CONTACT.calendarUrl || whatsappUrl(t.contact.calendar.fallbackMe
   }
   .nav-list {
     display: flex;
-    gap: 1.15rem;
+    gap: 1.25rem;
     list-style: none;
-    font-size: 0.92rem;
-    font-weight: 500;
+    font-size: 0.95rem;
+    font-weight: 550;
   }
   .nav-list a {
     text-decoration: none;
     color: var(--ink-2);
     padding: 0.4rem 0;
     position: relative;
+    white-space: nowrap;
+    transition: color 200ms ease;
   }
+  /* Subrayado: entra desde la izquierda y sale hacia la derecha */
   .nav-list a::after {
     content: '';
     position: absolute;
     left: 0;
     right: 0;
     bottom: 0;
-    height: 1px;
+    height: 2px;
+    border-radius: 2px;
     background: var(--accent);
     transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.25s var(--ease);
+    transform-origin: right;
+    transition: transform 240ms var(--ease-out);
   }
-  .nav-list a:hover {
-    color: var(--ink);
-  }
-  .nav-list a:hover::after {
-    transform: scaleX(1);
+  @media (hover: hover) and (pointer: fine) {
+    .nav-list a:hover {
+      color: var(--ink);
+    }
+    .nav-list a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+    .lang:hover {
+      border-color: var(--ink);
+      color: var(--ink-2);
+    }
+    .menu-btn:hover {
+      border-color: var(--ink);
+    }
   }
   .nav-actions {
     display: flex;
@@ -196,18 +182,24 @@ const ctaHref = CONTACT.calendarUrl || whatsappUrl(t.contact.calendar.fallbackMe
     align-items: center;
     gap: 0.25rem;
     text-decoration: none;
-    font-family: var(--mono);
-    font-size: 0.74rem;
-    padding: 0.42rem 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    padding: 0.45rem 0.7rem;
     border: 1px solid var(--line-strong);
     border-radius: 999px;
     color: var(--muted);
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      transform 160ms var(--ease-out),
+      border-color 200ms ease,
+      color 200ms ease;
   }
-  .lang:hover {
-    border-color: var(--accent);
+  .lang:active {
+    transform: scale(0.95);
   }
   .lang-opt.active {
-    color: var(--accent-2);
+    color: var(--ink);
   }
   .lang-sep {
     color: var(--line-strong);
@@ -218,10 +210,10 @@ const ctaHref = CONTACT.calendarUrl || whatsappUrl(t.contact.calendar.fallbackMe
     gap: 0.6rem;
   }
   .menu-btn {
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
     border: 1px solid var(--line-strong);
-    border-radius: 10px;
+    border-radius: 50%;
     background: transparent;
     display: flex;
     flex-direction: column;
@@ -229,33 +221,60 @@ const ctaHref = CONTACT.calendarUrl || whatsappUrl(t.contact.calendar.fallbackMe
     align-items: center;
     gap: 5px;
     cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition:
+      transform 160ms var(--ease-out),
+      border-color 200ms ease,
+      background-color 200ms ease;
   }
+  .menu-btn:active {
+    transform: scale(0.94);
+  }
+  .menu-btn[aria-expanded='true'] {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  /* Hamburguesa → cruz: se transforma en el lugar, por eso ease-in-out */
   .menu-btn span {
     width: 18px;
     height: 1.5px;
+    border-radius: 1px;
     background: var(--ink);
-    transition: transform 0.25s var(--ease), opacity 0.25s;
+    transition:
+      transform 280ms var(--ease-in-out),
+      opacity 160ms ease;
   }
   .menu-btn[aria-expanded='true'] span:nth-child(1) {
     transform: translateY(6.5px) rotate(45deg);
   }
   .menu-btn[aria-expanded='true'] span:nth-child(2) {
     opacity: 0;
+    transform: scaleX(0.4);
   }
   .menu-btn[aria-expanded='true'] span:nth-child(3) {
     transform: translateY(-6.5px) rotate(-45deg);
   }
+  .nav-scrim {
+    display: none;
+  }
 
-  @media (max-width: 1000px) {
+  @media (max-width: 1100px) {
     .nav-list {
-      gap: 0.85rem;
-      font-size: 0.88rem;
+      gap: 0.95rem;
+      font-size: 0.9rem;
     }
     .nav-contact {
       display: none;
     }
   }
-  @media (max-width: 860px) {
+
+  /* ─── Celular y tablet: menú desplegable ─── */
+  @media (max-width: 960px) {
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+    }
     .mobile-actions {
       display: flex;
     }
@@ -267,14 +286,48 @@ const ctaHref = CONTACT.calendarUrl || whatsappUrl(t.contact.calendar.fallbackMe
       flex-direction: column;
       align-items: stretch;
       gap: 0;
-      background: var(--bg-2);
+      background: var(--surface);
       border-bottom: 1px solid var(--line);
       padding: 0.25rem var(--gutter) 1.1rem;
-      display: none;
-      box-shadow: 0 30px 50px -20px rgb(0 0 0 / 0.7);
+      box-shadow: 0 30px 50px -24px rgb(19 32 58 / 0.35);
+      transform-origin: top center;
+      /* Cerrado. La salida es más rápida que la entrada. */
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition:
+        opacity 160ms var(--ease-out),
+        transform 160ms var(--ease-out),
+        visibility 0s linear 160ms;
     }
     .nav.open {
-      display: flex;
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+      transition:
+        opacity 220ms var(--ease-out),
+        transform 380ms var(--ease-drawer),
+        visibility 0s;
+    }
+    /* Los links entran escalonados al abrir; al cerrar se van todos juntos */
+    .nav-list li,
+    .nav-actions {
+      opacity: 0;
+      transform: translateY(-6px);
+      transition:
+        opacity 120ms ease,
+        transform 120ms ease;
+    }
+    .nav.open .nav-list li,
+    .nav.open .nav-actions {
+      opacity: 1;
+      transform: none;
+      transition:
+        opacity 320ms var(--ease-out),
+        transform 420ms var(--ease-out);
+      transition-delay: calc(50ms + var(--i, 0) * 35ms);
     }
     .nav-list {
       flex-direction: column;
@@ -288,6 +341,9 @@ const ctaHref = CONTACT.calendarUrl || whatsappUrl(t.contact.calendar.fallbackMe
       display: block;
       padding: 0.8rem 0;
     }
+    .nav-list a:active {
+      color: var(--accent-ink);
+    }
     .nav-contact {
       display: block;
     }
@@ -300,30 +356,68 @@ const ctaHref = CONTACT.calendarUrl || whatsappUrl(t.contact.calendar.fallbackMe
     .nav-actions .btn {
       width: 100%;
     }
-    .brand-sub {
-      display: none;
+    .nav-scrim {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgb(19 32 58 / 0.28);
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        opacity 160ms ease,
+        visibility 0s linear 160ms;
+    }
+    .nav-scrim.open {
+      opacity: 1;
+      visibility: visible;
+      transition:
+        opacity 260ms ease,
+        visibility 0s;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav,
+    .nav.open,
+    .nav-list li,
+    .nav-actions {
+      transform: none !important;
     }
   }
 </style>
 
 <script>
   const header = document.getElementById('site-header');
-  const btn = document.getElementById('menu-btn');
+  const btn = document.getElementById('menu-btn') as HTMLButtonElement | null;
   const nav = document.getElementById('nav');
+  const scrim = document.getElementById('nav-scrim');
+  const mobile = matchMedia('(max-width: 960px)');
+
   const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 8);
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+
   if (btn && nav) {
-    btn.addEventListener('click', () => {
-      const open = nav.classList.toggle('open');
+    const isOpen = () => nav.classList.contains('open');
+    const setOpen = (open: boolean, returnFocus = false) => {
+      nav.classList.toggle('open', open);
+      scrim?.classList.toggle('open', open);
+      document.documentElement.classList.toggle('menu-lock', open);
       btn.setAttribute('aria-expanded', String(open));
-      btn.setAttribute('aria-label', open ? btn.dataset.close || '' : btn.dataset.open || '');
+      btn.setAttribute('aria-label', (open ? btn.dataset.close : btn.dataset.open) || '');
+      if (!open && returnFocus) btn.focus();
+    };
+
+    btn.addEventListener('click', () => setOpen(!isOpen()));
+    scrim?.addEventListener('click', () => setOpen(false));
+    nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpen()) setOpen(false, true);
     });
-    nav.querySelectorAll('a').forEach((a) =>
-      a.addEventListener('click', () => {
-        nav.classList.remove('open');
-        btn.setAttribute('aria-expanded', 'false');
-      })
-    );
+    // Si el teléfono gira o la ventana crece a escritorio, el menú no queda abierto.
+    mobile.addEventListener('change', () => {
+      if (!mobile.matches && isOpen()) setOpen(false);
+    });
   }
 </script>

@@ -3,7 +3,8 @@ interface Props {
   name: 'whatsapp' | 'calendar' | 'arrow' | 'mail' | 'external' | 'check';
   class?: string;
 }
-const { name, class: cls } = Astro.props;
+const { name, class: extra } = Astro.props;
+const cls = ['icon', `icon--${name}`, extra].filter(Boolean).join(' ');
 ---
 
 {name === 'whatsapp' && (

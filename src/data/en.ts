@@ -24,10 +24,10 @@ export const en: SiteContent = {
     close: 'Close menu',
   },
   hero: {
-    eyebrow: 'Software & Web Studio · Buenos Aires',
-    title: 'Custom software that helps your business',
+    eyebrow: "Hi, I'm Fabrizio",
+    title: 'Websites and systems that help your business',
     titleAccent: 'sell more and work less.',
-    sub: "I'm Fabrizio, a developer based in Buenos Aires. I design and build websites, order catalogs, booking systems and admin panels for real businesses. Step by step, working directly with you, no jargon.",
+    sub: "I design and build websites, WhatsApp ordering catalogs and booking systems for real businesses. In stages, working directly with you, no jargon.",
     primary: 'Book a call',
     secondary: 'See my work',
     proof: ['8 systems live and in daily use', 'You talk directly to the person who builds it', 'Delivered in stages, with something working from week one'],
@@ -206,7 +206,7 @@ export const en: SiteContent = {
       messagePlaceholder: 'For example: I run a wholesale business and take every order by hand over WhatsApp…',
       send: 'Send',
       sending: 'Sending…',
-      sent: "Thanks! I'll reply to your email today.",
+      sent: "Thanks. I'll reply to your email today.",
       error: "Couldn't send. Message me on WhatsApp or at devfabri@gmail.com.",
     },
     whatsapp: {
@@ -220,7 +220,7 @@ export const en: SiteContent = {
     emailLabel: 'Or by email',
   },
   footer: {
-    line: 'Fabrizio Turdo · Software & Web Studio · Buenos Aires, Argentina',
+    line: 'Custom websites and systems for businesses. Buenos Aires, Argentina.',
     rights: '© 2026',
   },
   caseUi: {

@@ -13,9 +13,8 @@ const t = getContent(locale);
 <section class="section" id="trabajos" aria-labelledby="trabajos-title">
   <div class="container">
     <div class="section-head">
-      <p class="eyebrow">03 · {t.nav.work}</p>
-      <h2 id="trabajos-title">{t.work.title}</h2>
-      <p class="lede">{t.work.intro}</p>
+      <h2 id="trabajos-title" class="reveal">{t.work.title}</h2>
+      <p class="lede reveal">{t.work.intro}</p>
     </div>
     <div class="work-grid">
       {t.cases.map((c) => (
@@ -39,7 +38,7 @@ const t = getContent(locale);
   @media (min-width: 760px) {
     .work-grid {
       grid-template-columns: repeat(2, 1fr);
-      gap: 2.25rem 1.5rem;
+      gap: 3rem 1.75rem;
     }
   }
   @media (min-width: 1000px) {

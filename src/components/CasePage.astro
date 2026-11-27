@@ -58,21 +58,21 @@ const jsonLd = {
   <article class="case">
     <header class="case-hero">
       <div class="container">
-        <a class="back" href={`${home}#trabajos`}><Icons name="arrow" /> {t.caseUi.back}</a>
-        <p class="eyebrow">{item.kind}</p>
-        <h1>{item.title}</h1>
-        <p class="case-lede">{item.oneLiner}</p>
+        <a class="back hero-in" style="--d:0" href={`${home}#trabajos`}><Icons name="arrow" /> {t.caseUi.back}</a>
+        <p class="eyebrow hero-in" style="--d:0.5">{item.kind}</p>
+        <h1 class="hero-in" style="--d:1">{item.title}</h1>
+        <p class="case-lede hero-in" style="--d:2">{item.oneLiner}</p>
         {item.links.length > 0 && (
-          <div class="case-links">
+          <div class="case-links hero-in" style="--d:3">
             {item.links.map((l, i) => (
               <a class:list={['btn', { 'btn--accent': i === 0 }]} href={l.url} target="_blank" rel="noopener">{l.label} <Icons name="external" /></a>
             ))}
           </div>
         )}
         {cover && (
-          <a class="case-cover" href={item.links[0]?.url} target="_blank" rel="noopener" aria-label={item.links[0] ? `${t.caseUi.links}: ${item.links[0].label}` : item.name}>
+          <a class="case-cover hero-in" style="--d:4" href={item.links[0]?.url} target="_blank" rel="noopener" aria-label={item.links[0] ? `${t.caseUi.links}: ${item.links[0].label}` : item.name}>
             <span class="case-cover-bar" aria-hidden="true"><span></span><span></span><span></span></span>
-            <Image src={cover} alt={`${item.name}: ${item.oneLiner}`} widths={[640, 1000, 1400]} sizes="(min-width: 1140px) 1100px, 100vw" loading="eager" />
+            <Image class="reveal-media" src={cover} alt={`${item.name}: ${item.oneLiner}`} widths={[640, 1000, 1400]} sizes="(min-width: 1140px) 1100px, 100vw" loading="eager" />
           </a>
         )}
       </div>
@@ -81,32 +81,32 @@ const jsonLd = {
     <div class="container case-grid">
       <div class="case-main">
         <section class="case-block">
-          <h2>{t.caseUi.problem}</h2>
-          {item.problem.map((p) => <p>{p}</p>)}
+          <h2 class="reveal">{t.caseUi.problem}</h2>
+          {item.problem.map((p) => <p class="reveal">{p}</p>)}
         </section>
         <section class="case-block">
-          <h2>{t.caseUi.built}</h2>
+          <h2 class="reveal">{t.caseUi.built}</h2>
           <ul class="built">
-            {item.built.map((b) => <li>{b}</li>)}
+            {item.built.map((b) => <li class="reveal">{b}</li>)}
           </ul>
         </section>
         {item.result.length > 0 && (
           <section class="case-block result">
-            <h2>{t.caseUi.result}</h2>
-            {item.result.map((p) => <p>{p}</p>)}
+            <h2 class="reveal">{t.caseUi.result}</h2>
+            {item.result.map((p) => <p class="reveal">{p}</p>)}
           </section>
         )}
         {item.testimonial && (
-          <section class="case-block">
+          <section class="case-block reveal">
             <h2>{t.caseUi.testimonial}</h2>
             <blockquote class="case-quote">
               <p>“{item.testimonial.quote}”</p>
-              <footer>— {item.testimonial.author}</footer>
+              <footer>{item.testimonial.author}</footer>
             </blockquote>
           </section>
         )}
         {item.links.length > 0 && (
-          <section class="case-block live">
+          <section class="case-block live reveal">
             <h2>{t.caseUi.links}</h2>
             <div class="case-links">
               {item.links.map((l, i) => (
@@ -116,7 +116,7 @@ const jsonLd = {
           </section>
         )}
       </div>
-      <aside class="case-aside">
+      <aside class="case-aside reveal">
         <dl class="meta card">
           <div>
             <dt>{t.caseUi.stack}</dt>
@@ -148,7 +148,7 @@ const jsonLd = {
     </div>
 
     <section class="section container more">
-      <h2>{t.caseUi.more}</h2>
+      <h2 class="reveal">{t.caseUi.more}</h2>
       <div class="more-grid">
         {others.map((c) => <CaseCard item={c} locale={locale} />)}
       </div>
@@ -161,21 +161,6 @@ const jsonLd = {
     padding-block: clamp(1.75rem, 4vw, 3.5rem) clamp(2rem, 4vw, 3rem);
     border-bottom: 1px solid var(--line);
     position: relative;
-    overflow: hidden;
-  }
-  .case-hero::before {
-    content: '';
-    position: absolute;
-    left: -10vw;
-    top: -20vw;
-    width: 50vw;
-    height: 50vw;
-    max-width: 700px;
-    max-height: 700px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgb(232 179 90 / 0.16), transparent 65%);
-    filter: blur(60px);
-    pointer-events: none;
   }
   .case-hero .container {
     position: relative;
@@ -189,18 +174,27 @@ const jsonLd = {
     align-items: center;
     gap: 0.4em;
     text-decoration: none;
-    font-family: var(--mono);
-    font-size: 0.76rem;
+    font-size: 0.95rem;
+    font-weight: 600;
     color: var(--muted);
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.5rem;
   }
   .back :global(svg) {
     width: 1em;
     height: 1em;
     transform: rotate(180deg);
+    transition: transform 220ms var(--ease-out);
   }
-  .back:hover {
-    color: var(--accent-2);
+  .back {
+    transition: color 200ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .back:hover {
+      color: var(--ink);
+    }
+    .back:hover :global(svg) {
+      transform: rotate(180deg) translateX(3px);
+    }
   }
   .case-lede {
     font-size: 1.12rem;
@@ -218,22 +212,34 @@ const jsonLd = {
   .case-cover {
     display: block;
     margin-top: 1.75rem;
-    border-radius: 12px;
+    border-radius: var(--radius-img);
     overflow: hidden;
     border: 1px solid var(--line-strong);
     background: var(--surface);
-    box-shadow: 0 0 60px -20px var(--glow), var(--shadow);
-    transition: transform 0.4s var(--ease), border-color 0.4s var(--ease);
+    box-shadow: var(--shadow-lg);
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      transform 300ms var(--ease-out),
+      border-color 300ms ease;
   }
-  .case-cover:hover {
-    transform: translateY(-2px);
-    border-color: rgb(232 179 90 / 0.5);
+  .case-cover:active {
+    transform: scale(0.99);
+    transition-duration: 160ms;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .case-cover:hover {
+      transform: translateY(-2px);
+      border-color: var(--ink);
+    }
+    .case-cover:hover:active {
+      transform: translateY(-1px) scale(0.99);
+    }
   }
   .case-cover-bar {
     display: flex;
     gap: 6px;
     padding: 8px 12px;
-    background: var(--bg-2);
+    background: var(--surface-2);
     border-bottom: 1px solid var(--line);
   }
   .case-cover-bar span {
@@ -287,9 +293,9 @@ const jsonLd = {
     left: 0;
     top: 0.7em;
     width: 0.7rem;
-    height: 1px;
+    height: 2px;
+    border-radius: 2px;
     background: var(--accent);
-    box-shadow: 0 0 8px var(--glow);
   }
   .result p {
     color: var(--ink);
@@ -303,16 +309,17 @@ const jsonLd = {
   .case-quote {
     margin: 0;
     padding: 1.1rem 1.3rem;
-    border-left: 2px solid var(--accent);
+    border-left: 3px solid var(--accent);
     background: var(--surface);
     border-radius: 0 var(--radius) var(--radius) 0;
     font-family: var(--display);
-    font-size: 1.1rem;
+    font-size: 1.15rem;
   }
   .case-quote footer {
     margin-top: 0.7rem;
-    font-family: var(--mono);
-    font-size: 0.74rem;
+    font-family: var(--body);
+    font-size: 0.92rem;
+    font-weight: 600;
     color: var(--muted);
   }
   .meta {
@@ -322,12 +329,10 @@ const jsonLd = {
     font-size: 0.94rem;
   }
   .meta dt {
-    font-family: var(--mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 0.88rem;
+    font-weight: 650;
     color: var(--muted);
-    margin-bottom: 0.2rem;
+    margin-bottom: 0.15rem;
   }
   .meta dd {
     margin: 0;
@@ -342,7 +347,7 @@ const jsonLd = {
     margin-top: 1rem;
     display: grid;
     gap: 0.9rem;
-    background: linear-gradient(160deg, rgb(47 179 109 / 0.1), transparent 60%), var(--surface);
+    background: var(--surface);
   }
   .case-cta h3 {
     font-size: 1.25rem;

@@ -15,14 +15,13 @@ const items = t.testimonials.items;
     <section class="section" id="testimonios" aria-labelledby="testimonios-title">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">{t.testimonials.title}</p>
           <h2 id="testimonios-title">{t.testimonials.title}</h2>
         </div>
         <div class="quotes">
           {items.map((q) => (
             <blockquote class="quote card reveal">
               <p>“{q.quote}”</p>
-              <footer>— {q.author}</footer>
+              <footer>{q.author}</footer>
             </blockquote>
           ))}
         </div>
@@ -44,8 +43,9 @@ const items = t.testimonials.items;
   }
   .quote footer {
     margin-top: 0.9rem;
-    font-family: var(--mono);
-    font-size: 0.74rem;
+    font-family: var(--body);
+    font-size: 0.92rem;
+    font-weight: 600;
     color: var(--muted);
   }
   @media (min-width: 760px) {
